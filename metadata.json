@@ -1,0 +1,8 @@
+{
+  "name": "SEVA ",
+  "description": "Help. Connect. Grow. Discover verified local professionals, book trusted services, and exchange free community assistance across India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

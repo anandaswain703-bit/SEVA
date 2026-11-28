@@ -1,0 +1,267 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Non-PII public user profile metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi", "or", "bn", "mr", "gu", "pa", "ta", "te", "kn", "ml", "as", "ur"] },
+        "role": { "type": "string", "enum": ["customer", "professional", "admin"] },
+        "avatarInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "savedProfessionalIds": { "type": "array", "description": "Bounded up to 50 saved professional IDs" },
+        "blockedUserIds": { "type": "array", "description": "Bounded up to 50 blocked user IDs" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "city", "state", "preferredLanguage", "role", "avatarInitials", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing email, phone, and verification flags.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 24 },
+        "emailVerified": { "type": "boolean" },
+        "phoneVerified": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "emailVerified", "phoneVerified", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted server/admin role document for RBAC.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "adminRole": { "type": "string", "enum": ["Super Admin", "Admin", "Verification Manager", "Support Manager", "Finance Manager", "Moderator"] }
+      },
+      "required": ["uid", "email", "adminRole"]
+    },
+    "Professional": {
+      "title": "Professional",
+      "description": "Local professional registration and public showcase profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "profession": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "categorySlug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "avatarInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "workingLocations": { "type": "array", "description": "Bounded up to 20 localities" },
+        "experienceYears": { "type": "number" },
+        "skills": { "type": "array", "description": "Bounded up to 20 skills" },
+        "bio": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "startingPrice": { "type": "number" },
+        "verificationStatus": { "type": "string", "enum": ["Pending Verification", "Verified", "Rejected", "Under Review"] },
+        "availabilityDays": { "type": "array", "description": "Bounded up to 7 days" },
+        "availabilitySlots": { "type": "array", "description": "Bounded up to 12 slots" },
+        "languages": { "type": "array", "description": "Bounded up to 13 languages" },
+        "documentsSubmitted": { "type": "array", "description": "Bounded up to 10 document labels" },
+        "payoutOnboardingStatus": { "type": "string", "enum": ["Not Started", "Pending Gateway KYC", "Ready"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "fullName", "profession", "categorySlug", "avatarInitials", "city", "state", "workingLocations", "experienceYears", "skills", "bio", "startingPrice", "verificationStatus", "availabilityDays", "availabilitySlots", "languages", "documentsSubmitted", "payoutOnboardingStatus", "createdAt", "updatedAt"]
+    },
+    "ServiceListing": {
+      "title": "ServiceListing",
+      "description": "Paid service package offered by a registered professional.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "professionalId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categorySlug": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "price": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "isActive": { "type": "boolean" },
+        "includes": { "type": "array", "description": "Bounded up to 10 items" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "professionalId", "ownerUid", "categorySlug", "title", "description", "price", "durationMinutes", "city", "isActive", "includes", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Service booking record with transparent 2% commission breakdown.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceTitle": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "professionalId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "professionalOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "professionalName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "timeSlot": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "location": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "baseAmount": { "type": "number" },
+        "platformCommission": { "type": "number" },
+        "gatewayFee": { "type": "number" },
+        "gstAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "professionalEarnings": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "Card", "NetBanking", "PayLater"] },
+        "paymentState": { "type": "string", "enum": ["Pending Gateway", "Authorized (Preview)", "Refunded", "Failed"] },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Rejected", "Confirmed", "In Progress", "Completed", "Cancelled", "Disputed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "serviceId", "serviceTitle", "professionalId", "professionalOwnerUid", "professionalName", "customerId", "customerName", "date", "timeSlot", "location", "notes", "baseAmount", "platformCommission", "gatewayFee", "gstAmount", "totalAmount", "professionalEarnings", "paymentMethod", "paymentState", "status", "createdAt", "updatedAt"]
+    },
+    "CommunityHelpRequest": {
+      "title": "CommunityHelpRequest",
+      "description": "Strictly free community help post with 0% commission.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["Request Free Help", "Offer Free Help", "Community Announcement"] },
+        "title": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "postedBy": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "postedById": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "preferredDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["Open", "Volunteer Assigned", "In Progress", "Completed", "Closed"] },
+        "volunteersCount": { "type": "number" },
+        "isFree": { "type": "boolean" },
+        "reportedCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "title", "description", "category", "city", "state", "locality", "postedBy", "postedById", "preferredDate", "status", "volunteersCount", "isFree", "reportedCount", "createdAt", "updatedAt"]
+    },
+    "ReviewItem": {
+      "title": "ReviewItem",
+      "description": "Consented customer review for a professional.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "professionalId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "professionalName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "serviceTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 4, "maxLength": 800 },
+        "consentedForDisplay": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "professionalId", "professionalName", "customerId", "customerName", "city", "serviceTitle", "rating", "comment", "consentedForDisplay", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User notification record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["Booking", "Payment", "Verification", "Community", "Announcement"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "read": { "type": "boolean" },
+        "targetPath": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "title", "description", "read", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Support, dispute, or abuse report ticket.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "category": { "type": "string", "enum": ["Booking Dispute", "Payment & Refund", "Verification", "Abuse Report", "General"] },
+        "raisedBy": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "raisedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["Open", "In Review", "Resolved"] },
+        "priority": { "type": "string", "enum": ["Standard", "High"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "subject", "category", "raisedBy", "raisedByUid", "status", "priority", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actor": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "target": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actor", "actorUid", "actorRole", "action", "target", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public user profile metadata."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-isolated PII record (email, phone, verification flags)."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Admin RBAC membership documents."
+    },
+    "/professionals/{professionalId}": {
+      "schema": { "$ref": "#/entities/Professional" },
+      "description": "Registered local professionals."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceListing" },
+      "description": "Paid service packages offered by professionals."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer bookings with itemized 2% fee breakdown."
+    },
+    "/communityRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/CommunityHelpRequest" },
+      "description": "Free community assistance requests and offers."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ReviewItem" },
+      "description": "Consented customer reviews."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Per-user notifications."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support, dispute, and abuse report tickets."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Admin governance audit trail."
+    }
+  }
+}
